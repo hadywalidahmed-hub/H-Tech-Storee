@@ -1,0 +1,1689 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102a2a">
+  <title>H-TECH Store | متجر التكنولوجيا</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --ink: #102a2a;
+      --navy: #102a2a;
+      --blue: #0f766e;
+      --blue2: #ccfbf1;
+      --cyan: #06b6d4;
+      --bg: #f5f7fb;
+      --white: #fff;
+      --muted: #6b7280;
+      --line: #e5eaf1;
+      --green: #059669;
+      --red: #dc2626;
+      --gold: #d97706;
+      --shadow: 0 14px 40px #0f172a0d
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Cairo, sans-serif
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit
+    }
+
+    button {
+      cursor: pointer
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    .container {
+      width: min(1200px, 92%);
+      margin: auto
+    }
+
+    .en,
+    .price {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      direction: ltr;
+      unicode-bidi: plaintext
+    }
+
+    .muted {
+      color: var(--muted)
+    }
+
+    .topline {
+      background: #102a2a;
+      color: #ccfbf1;
+      font-size: 12px;
+      padding: 8px 0
+    }
+
+    .topline .container {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap
+    }
+
+    .topline a {
+      color: #fff;
+      margin-inline-start: 12px
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: #ffffffed;
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line)
+    }
+
+    .nav {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 20px;
+      font-weight: 900
+    }
+
+    .logo {
+      width: 46px;
+      height: 46px;
+      background: #102a2a;
+      color: #fff;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      font: 900 29px "Plus Jakarta Sans";
+      box-shadow: 0 7px 18px #0002
+    }
+
+    .brand small {
+      display: block;
+      font: 700 9px "Plus Jakarta Sans";
+      letter-spacing: 2px;
+      color: var(--muted);
+      margin-top: -3px
+    }
+
+    .navlinks {
+      display: flex;
+      gap: 22px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #42615c
+    }
+
+    .navlinks a:hover {
+      color: var(--blue)
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 9px;
+      align-items: center
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 12px;
+      padding: 11px 17px;
+      background: var(--navy);
+      color: #fff;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: .2s
+    }
+
+    .btn:hover {
+      background: var(--blue);
+      transform: translateY(-1px)
+    }
+
+    .btn.blue {
+      background: var(--blue)
+    }
+
+    .btn.light {
+      background: #ccfbf1;
+      color: #1e40af
+    }
+
+    .btn.outline {
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid var(--line)
+    }
+
+    .btn.danger {
+      background: #fee2e2;
+      color: #991b1b
+    }
+
+    .btn.small {
+      padding: 8px 11px;
+      font-size: 12px
+    }
+
+    .cart-count {
+      background: #ef4444;
+      color: white;
+      border-radius: 30px;
+      min-width: 21px;
+      height: 21px;
+      display: inline-grid;
+      place-items: center;
+      font: 700 11px "Plus Jakarta Sans"
+    }
+
+    .hero {
+      padding: 54px 0 38px;
+      background: radial-gradient(circle at 15% 15%, #ccfbf1 0, transparent 28%), linear-gradient(120deg, #f0fdfa, #e6f5f1)
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: 42px
+    }
+
+    .eyebrow {
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 900
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 5vw, 60px);
+      line-height: 1.28;
+      margin: 12px 0 16px;
+      font-weight: 900
+    }
+
+    .hero h1 span {
+      color: var(--blue)
+    }
+
+    .hero p {
+      color: #5b6473;
+      line-height: 2.1;
+      max-width: 600px
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 24px
+    }
+
+    .hero-art {
+      min-height: 340px;
+      border-radius: 30px;
+      background: linear-gradient(145deg, #102a2a, #115e59 75%, #0891b2);
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      color: white;
+      box-shadow: 0 25px 60px #115e5930
+    }
+
+    .hero-art:before,
+    .hero-art:after {
+      content: "";
+      position: absolute;
+      border: 1px solid #ffffff30;
+      border-radius: 50%;
+      width: 330px;
+      height: 330px
+    }
+
+    .hero-art:after {
+      width: 440px;
+      height: 440px
+    }
+
+    .hero-art-content {
+      position: relative;
+      z-index: 1;
+      text-align: center
+    }
+
+    .hero-art .big-h {
+      font: 900 130px "Plus Jakarta Sans";
+      line-height: 1;
+      text-shadow: 0 12px 35px #0005
+    }
+
+    .hero-art strong {
+      display: block;
+      font: 800 20px "Plus Jakarta Sans";
+      letter-spacing: 4px
+    }
+
+    .hero-art small {
+      color: #99f6e4;
+      letter-spacing: 3px
+    }
+
+    .trust-strip {
+      padding: 18px 0;
+      background: #fff;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 12px;
+      font-weight: 800
+    }
+
+    .trust-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: #ecfdf5;
+      color: var(--blue);
+      display: grid;
+      place-items: center;
+      font-size: 18px
+    }
+
+    .section {
+      padding: 62px 0
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 25px
+    }
+
+    .section-kicker {
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 900
+    }
+
+    .section-head h2 {
+      font-size: 29px;
+      margin: 3px 0
+    }
+
+    .section-head p {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px
+    }
+
+    .search {
+      flex: 1;
+      min-width: 230px
+    }
+
+    .search input,
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 12px 14px;
+      background: #fff;
+      outline: none
+    }
+
+    .search input:focus,
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px #0f766e12
+    }
+
+    .filters {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap
+    }
+
+    .filter {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 30px;
+      padding: 9px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #42615c
+    }
+
+    .filter.active,
+    .filter:hover {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy)
+    }
+
+    #product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 17px
+    }
+
+    .product {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: .22s;
+      position: relative
+    }
+
+    .product:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow)
+    }
+
+    .product-img {
+      height: 190px;
+      background: linear-gradient(145deg, #e6f5f1, #e7f3f0);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      position: relative
+    }
+
+    .product-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 12px
+    }
+
+    .placeholder-img {
+      font-size: 58px;
+      color: #94a3b8
+    }
+
+    .discount-badge {
+      position: absolute;
+      top: 11px;
+      right: 11px;
+      background: #fee2e2;
+      color: #b91c1c;
+      padding: 5px 9px;
+      border-radius: 8px;
+      font-size: 10px;
+      font-weight: 900
+    }
+
+    .product-info {
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      flex: 1
+    }
+
+    .category {
+      font-size: 11px;
+      color: var(--blue);
+      font-weight: 900
+    }
+
+    .product h3 {
+      font-size: 15px;
+      margin: 6px 0
+    }
+
+    .specs {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.9;
+      min-height: 38px
+    }
+
+    .variant-line {
+      font-size: 10px;
+      color: #42615c;
+      margin-top: 5px
+    }
+
+    .product-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 14px
+    }
+
+    .price {
+      font-size: 15px;
+      color: var(--green);
+      font-weight: 900
+    }
+
+    .old-price {
+      font-size: 10px;
+      color: #9ca3af;
+      text-decoration: line-through;
+      margin-inline-start: 5px
+    }
+
+    .add {
+      border: 0;
+      background: var(--navy);
+      color: #fff;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      font-size: 22px
+    }
+
+    .add:hover {
+      background: var(--blue)
+    }
+
+    .empty {
+      grid-column: 1/-1;
+      background: #fff;
+      padding: 45px;
+      text-align: center;
+      border: 1px dashed var(--line);
+      border-radius: 16px;
+      color: var(--muted)
+    }
+
+    .service-section {
+      background: #0f172a;
+      color: white
+    }
+
+    .service-section .section-head p {
+      color: #aab4c5
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px
+    }
+
+    .service-card {
+      padding: 24px;
+      border: 1px solid #ffffff20;
+      background: #ffffff09;
+      border-radius: 18px
+    }
+
+    .service-card .num {
+      font: 800 25px "Plus Jakarta Sans";
+      color: #60a5fa
+    }
+
+    .service-card h3 {
+      font-size: 17px
+    }
+
+    .service-card p {
+      font-size: 12px;
+      color: #bdc7d7;
+      line-height: 2
+    }
+
+    .after-grid {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 28px;
+      align-items: start
+    }
+
+    .after-info {
+      background: #ecfdf5;
+      border: 1px solid #ccfbf1;
+      padding: 25px;
+      border-radius: 20px
+    }
+
+    .after-info h3 {
+      margin-top: 0
+    }
+
+    .after-info p,
+    .after-info li {
+      font-size: 13px;
+      line-height: 2;
+      color: #42615c
+    }
+
+    .form-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 24px;
+      border-radius: 20px;
+      box-shadow: var(--shadow)
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px
+    }
+
+    .field.full {
+      grid-column: 1/-1
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 900
+    }
+
+    .field textarea {
+      min-height: 95px;
+      resize: vertical
+    }
+
+    .form-submit {
+      width: 100%;
+      margin-top: 16px
+    }
+
+    .contact-band {
+      padding: 30px 0;
+      background: #eaf0fb
+    }
+
+    .contact-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap
+    }
+
+    .contact-inner h3 {
+      margin: 0
+    }
+
+    .phone-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap
+    }
+
+    .phone-links a {
+      background: #fff;
+      padding: 11px 15px;
+      border-radius: 12px;
+      font: 800 13px "Plus Jakarta Sans";
+      direction: ltr;
+      box-shadow: 0 5px 18px #0f172a0b
+    }
+
+    footer {
+      background: #090f1b;
+      color: #fff;
+      padding: 35px 0
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap
+    }
+
+    footer p {
+      font-size: 12px;
+      color: #9ca3af;
+      line-height: 2
+    }
+
+    footer .foot-brand {
+      font-size: 20px;
+      font-weight: 900
+    }
+
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #020617aa;
+      z-index: 70;
+      align-items: center;
+      justify-content: center;
+      padding: 14px
+    }
+
+    .modal-bg.open {
+      display: flex
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: 20px;
+      padding: 22px;
+      width: min(620px, 100%);
+      max-height: 92vh;
+      overflow: auto
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px
+    }
+
+    .close {
+      border: 0;
+      background: #eef2f7;
+      border-radius: 9px;
+      padding: 9px 12px
+    }
+
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line);
+      gap: 12px
+    }
+
+    .cart-row strong {
+      font-size: 13px
+    }
+
+    .cart-row small {
+      display: block;
+      color: var(--muted)
+    }
+
+    .remove {
+      border: 0;
+      background: #fee2e2;
+      color: #991b1b;
+      padding: 7px 9px;
+      border-radius: 8px
+    }
+
+    .total {
+      display: flex;
+      justify-content: space-between;
+      padding: 18px 0;
+      font-weight: 900
+    }
+
+    .total strong {
+      color: var(--green);
+      font: 900 20px "Plus Jakarta Sans"
+    }
+
+    .empty-cart {
+      text-align: center;
+      color: var(--muted);
+      padding: 25px
+    }
+
+    .admin-fab {
+      display: none !important;
+      position: fixed;
+      bottom: 18px;
+      left: 18px;
+      z-index: 35;
+      width: 48px;
+      height: 48px;
+      border: 0;
+      border-radius: 15px;
+      background: #102a2a;
+      color: #fff;
+      font-size: 19px;
+      box-shadow: 0 10px 25px #0003
+    }
+
+    .admin-modal {
+      width: min(1050px, 100%)
+    }
+
+    .admin-layout {
+      display: grid;
+      grid-template-columns: 210px 1fr;
+      gap: 18px;
+      margin-top: 15px
+    }
+
+    .admin-sidebar {
+      background: #e6f5f1;
+      border-radius: 14px;
+      padding: 10px;
+      height: max-content
+    }
+
+    .admin-tab {
+      width: 100%;
+      text-align: right;
+      border: 0;
+      background: transparent;
+      padding: 11px;
+      border-radius: 9px;
+      font-weight: 800;
+      font-size: 12px;
+      color: #42615c
+    }
+
+    .admin-tab.active,
+    .admin-tab:hover {
+      background: #fff;
+      color: var(--blue);
+      box-shadow: 0 2px 8px #0f172a0b
+    }
+
+    .admin-content {
+      min-width: 0
+    }
+
+    .admin-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px
+    }
+
+    .admin-table-wrap {
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: 12px
+    }
+
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 650px;
+      font-size: 12px
+    }
+
+    .admin-table th,
+    .admin-table td {
+      padding: 11px;
+      border-bottom: 1px solid var(--line);
+      text-align: right
+    }
+
+    .admin-table th {
+      background: #f0fdfa;
+      color: #42615c
+    }
+
+    .admin-table tr:last-child td {
+      border-bottom: 0
+    }
+
+    .admin-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px
+    }
+
+    .admin-form-grid .full {
+      grid-column: 1/-1
+    }
+
+    .admin-actions {
+      display: flex;
+      gap: 6px
+    }
+
+    .admin-actions button {
+      font-size: 11px;
+      padding: 6px 9px;
+      border: 0;
+      border-radius: 7px
+    }
+
+    .hint {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.8
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px
+    }
+
+    .stat {
+      background: #f0fdfa;
+      border: 1px solid var(--line);
+      padding: 15px;
+      border-radius: 13px
+    }
+
+    .stat strong {
+      display: block;
+      font: 900 23px "Plus Jakarta Sans"
+    }
+
+    .stat span {
+      font-size: 11px;
+      color: var(--muted)
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 50%;
+      transform: translate(50%, 20px);
+      opacity: 0;
+      pointer-events: none;
+      background: #102a2a;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      z-index: 100;
+      font-size: 12px;
+      transition: .25s
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(50%, 0)
+    }
+
+    @media(max-width:900px) {
+      #product-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr))
+      }
+
+      .navlinks {
+        gap: 12px
+      }
+
+      .hero-grid {
+        gap: 25px
+      }
+    }
+
+    @media(max-width:650px) {
+      .topline .container {
+        justify-content: center
+      }
+
+      .nav {
+        min-height: 68px
+      }
+
+      .navlinks {
+        display: none
+      }
+
+      .brand {
+        font-size: 16px
+      }
+
+      .logo {
+        width: 40px;
+        height: 40px
+      }
+
+      .nav-actions .btn {
+        padding: 9px 11px;
+        font-size: 11px
+      }
+
+      .hero {
+        padding: 35px 0
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr
+      }
+
+      .hero-art {
+        min-height: 210px;
+        order: -1
+      }
+
+      .hero-art .big-h {
+        font-size: 85px
+      }
+
+      .trust-grid {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .section {
+        padding: 43px 0
+      }
+
+      .section-head {
+        align-items: start;
+        flex-direction: column
+      }
+
+      .section-head h2 {
+        font-size: 24px
+      }
+
+      #product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px
+      }
+
+      .product-img {
+        height: 140px
+      }
+
+      .product-info {
+        padding: 11px
+      }
+
+      .product h3 {
+        font-size: 13px
+      }
+
+      .price {
+        font-size: 12px
+      }
+
+      .service-grid,
+      .after-grid {
+        grid-template-columns: 1fr
+      }
+
+      .form-grid,
+      .admin-form-grid {
+        grid-template-columns: 1fr
+      }
+
+      .field.full,
+      .admin-form-grid .full {
+        grid-column: auto
+      }
+
+      .footer-inner {
+        flex-direction: column
+      }
+
+      .admin-layout {
+        grid-template-columns: 1fr
+      }
+
+      .admin-sidebar {
+        display: flex;
+        overflow: auto
+      }
+
+      .admin-tab {
+        white-space: nowrap;
+        width: auto
+      }
+
+      .stat-grid {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .modal {
+        padding: 16px
+      }
+    }
+
+    @media(max-width:360px) {
+      #product-grid {
+        grid-template-columns: 1fr
+      }
+    }
+
+    /* H-TECH refreshed palette: dark graphite + midnight blue, no green accents */
+    :root {
+      --ink: #172033;
+      --navy: #172033;
+      --blue: #334b70;
+      --blue2: #e5eaf2;
+      --cyan: #64748b;
+      --bg: #f3f4f6;
+      --muted: #687386;
+      --line: #dce1e8;
+      --green: #334b70;
+      --shadow: 0 14px 40px #11182712
+    }
+
+    .topline {
+      background: #111827 !important;
+      color: #e5e7eb !important
+    }
+
+    .logo,
+    .btn,
+    .add,
+    .admin-fab {
+      background: #172033 !important
+    }
+
+    .btn:hover,
+    .btn.blue,
+    .add:hover,
+    .admin-tab.active,
+    .admin-tab:hover {
+      background: #334b70 !important;
+      color: #fff !important
+    }
+
+    .btn.light {
+      background: #e5eaf2 !important;
+      color: #172033 !important
+    }
+
+    .hero {
+      background: radial-gradient(circle at 15% 15%, #dbe2ec 0, transparent 28%), linear-gradient(120deg, #f1f3f6, #e4e8ee) !important
+    }
+
+    .hero-art {
+      background: linear-gradient(145deg, #111827, #27364d 75%, #52627a) !important;
+      box-shadow: 0 25px 60px #11182730 !important
+    }
+
+    .hero-art small {
+      color: #cbd5e1 !important
+    }
+
+    .trust-icon,
+    .after-info,
+    .admin-sidebar,
+    .stat,
+    .admin-table th {
+      background: #edf0f4 !important;
+      border-color: #dce1e8 !important;
+      color: #344054 !important
+    }
+
+    .after-info p,
+    .after-info li,
+    .admin-tab,
+    .navlinks,
+    .filter,
+    .variant-line {
+      color: #536174 !important
+    }
+
+    .product-img {
+      background: linear-gradient(145deg, #eef1f5, #e3e7ed) !important
+    }
+
+    .price,
+    .total strong,
+    .category,
+    .eyebrow,
+    .section-kicker {
+      color: #334b70 !important
+    }
+
+    .contact-band {
+      background: #e8ebf0 !important
+    }
+
+    .toast {
+      background: #172033 !important
+    }
+
+    .search input:focus,
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: #64748b !important;
+      box-shadow: 0 0 0 3px #64748b18 !important
+    }
+
+    .swatch-title {
+      font-size: 11px;
+      font-weight: 800;
+      margin: 10px 0 6px;
+      color: var(--ink)
+    }
+
+    .swatches {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap
+    }
+
+    .swatch {
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      background: var(--swatch);
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1px #9ca3af;
+      cursor: pointer;
+      padding: 0
+    }
+
+    .swatch.selected {
+      box-shadow: 0 0 0 2px #172033, 0 0 0 4px #94a3b8
+    }
+
+    .swatch[style*="#f8fafc"],
+    .swatch[style*="#eee7d8"] {
+      border-color: #cbd5e1
+    }
+
+    .swatch-caption {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 5px
+    }
+
+    .storage-options {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap
+    }
+
+    .storage-chip {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      padding: 5px 9px;
+      border-radius: 8px;
+      font-size: 10px;
+      cursor: pointer
+    }
+
+    .storage-chip.selected {
+      background: #172033;
+      color: #fff;
+      border-color: #172033
+    }
+
+    .variant-status {
+      font-size: 11px;
+      font-weight: 800;
+      margin-top: 10px;
+      color: #64748b
+    }
+
+    .variant-status.available {
+      color: #15803d
+    }
+
+    .variant-status.unavailable {
+      color: #b91c1c
+    }
+
+    .variant-price {
+      font-weight: 900;
+      font-size: 14px;
+      color: #334b70;
+      margin: 5px 0 10px
+    }
+
+    .variant-add {
+      width: 100%;
+      margin-top: 6px
+    }
+
+    .variant-add:disabled {
+      opacity: .45;
+      cursor: not-allowed
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="topline">
+    <div class="container"><span>مرحباً بك في H-TECH Store — التكنولوجيا في مكان واحد</span><span><a
+          href="tel:01146168328">01146168328</a><a href="tel:01026363296">01026363296</a></span></div>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home"><span class="logo">H</span><span>H-TECH Store<small>TECHNOLOGY • HARDWARE •
+            SERVICE</small></span></a>
+      <nav class="navlinks"><a href="#store">المتجر</a><a href="#services">الصيانة</a><a href="#after-sales">ما بعد
+          البيع</a><a href="#contact">تواصل معنا</a></nav>
+      <div class="nav-actions"><button class="btn" id="open-cart">السلة <span class="cart-count"
+            id="cart-count">0</span></button></div>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">اختيار ذكي • جودة • خدمة موثوقة</div>
+          <h1>كل التكنولوجيا<br><span>اللي تحتاجها.</span></h1>
+          <p>اكتشف أحدث الهواتف الذكية واللابتوبات وقطع غيار الكمبيوتر والإكسسوارات، مع خدمات صيانة ودعم فني لما بعد
+            البيع.</p>
+          <div class="hero-buttons"><a class="btn blue" href="#store">تسوق الآن ←</a><a class="btn outline"
+              href="#services">خدمات الصيانة</a></div>
+        </div>
+        <div class="hero-art">
+          <div class="hero-art-content">
+            <div class="big-h">H</div><strong>H-TECH STORE</strong><small>SMARTER TECH. BETTER CHOICE.</small>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="trust-strip">
+      <div class="container trust-grid">
+        <div class="trust-item"><span class="trust-icon">✓</span>منتجات ومواصفات واضحة</div>
+        <div class="trust-item"><span class="trust-icon">↻</span>دعم ما بعد البيع</div>
+        <div class="trust-item"><span class="trust-icon">🛠</span>خدمات صيانة متخصصة</div>
+        <div class="trust-item"><span class="trust-icon">☎</span>تواصل مباشر وسريع</div>
+      </div>
+    </section>
+    <section class="section" id="store">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">H-TECH COLLECTION</div>
+            <h2>تسوق منتجاتنا</h2>
+            <p>اختار القسم أو ابحث عن المنتج اللي محتاجه.</p>
+          </div>
+        </div>
+        <div class="toolbar">
+          <div class="search"><input id="search" type="search" placeholder="ابحث باسم المنتج أو المواصفات..."></div>
+          <div class="filters" id="filters"><button class="filter active" data-category="all">الكل</button><button
+              class="filter" data-category="iphone">آيفون عادي</button><button class="filter"
+              data-category="iphone-pro">iPhone Pro</button><button class="filter" data-category="iphone-pro-max">iPhone
+              Pro Max</button><button class="filter" data-category="android">أندرويد</button><button class="filter"
+              data-category="laptop">لابتوبات</button><button class="filter"
+              data-category="computer">كمبيوتر</button><button class="filter" data-category="storage">هاردات
+              وتخزين</button><button class="filter" data-category="ram">رامات</button><button class="filter"
+              data-category="flash">فلاشات</button><button class="filter"
+              data-category="accessory">إكسسوارات</button><button class="filter" data-category="parts">قطع غيار</button>
+          </div>
+        </div>
+        <div id="product-grid"></div>
+        <p class="hint">الأسعار والتوافر يتم تأكيدهما قبل إتمام الطلب. يمكنك إدارة المنتجات والأسعار والصور والخصومات من
+          لوحة التحكم.</p>
+      </div>
+    </section>
+    <section class="section service-section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">REPAIR & IT SUPPORT</div>
+            <h2>خدمات صيانة الكمبيوتر واللابتوب</h2>
+            <p>حلول عملية للأفراد والشركات.</p>
+          </div>
+        </div>
+        <div class="service-grid">
+          <div class="service-card">
+            <div class="num">01</div>
+            <h3>صيانة الهاردوير</h3>
+            <p>تشخيص أعطال الأجهزة، ترقية الرامات والتخزين، واستبدال القطع التالفة حسب حالة الجهاز.</p>
+          </div>
+          <div class="service-card">
+            <div class="num">02</div>
+            <h3>صيانة السوفتوير</h3>
+            <p>حل مشكلات أنظمة التشغيل والتعريفات والبرامج، وتهيئة الجهاز وتحسين الأداء.</p>
+          </div>
+          <div class="service-card">
+            <div class="num">03</div>
+            <h3>ترقية وتسريع الأجهزة</h3>
+            <p>تركيب SSD وزيادة RAM وتنظيف الجهاز وتحسين الأداء وتجهيزه للاستخدام.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="after-sales">
+      <div class="container after-grid">
+        <div class="after-info">
+          <div class="section-kicker">WE ARE HERE TO HELP</div>
+          <h3>خدمة ما بعد البيع</h3>
+          <p>رضاك وثقتك أولويتنا. لو واجهتك مشكلة في منتج اشتريته من H-TECH Store أو في خدمة صيانة تم تنفيذها، ابعتلنا
+            تفاصيل المشكلة وسنتواصل معك لمتابعتها.</p>
+          <ul>
+            <li>استقبال شكاوى المنتجات وخدمات الصيانة.</li>
+            <li>متابعة الطلبات ومراجعة بيانات الشراء.</li>
+            <li>سياسة الاسترجاع المعلنة: خلال 10 أيام من تاريخ الشراء عند وجود عيب صناعة، وفقاً للقانون وحقوق المستهلك.
+            </li>
+          </ul>
+          <p class="hint">يرجى الاحتفاظ بفاتورة الشراء أو رقم الطلب لتسهيل المتابعة.</p>
+        </div>
+        <form class="form-card" id="support-form">
+          <h3 style="margin-top:0">تواصل مع خدمة ما بعد البيع</h3>
+          <div class="form-grid">
+            <div class="field"><label>الاسم بالكامل</label><input id="support-name" required placeholder="اسمك"></div>
+            <div class="field"><label>رقم الموبايل</label><input id="support-phone" required placeholder="01xxxxxxxxx">
+            </div>
+            <div class="field"><label>نوع الطلب</label><select id="support-type" required>
+                <option value="">اختر نوع الطلب</option>
+                <option>مشكلة في منتج</option>
+                <option>طلب استرجاع بسبب عيب صناعة</option>
+                <option>مشكلة في خدمة صيانة</option>
+                <option>استفسار أو متابعة طلب</option>
+              </select></div>
+            <div class="field"><label>رقم الفاتورة / الطلب</label><input id="support-order" placeholder="إن وجد"></div>
+            <div class="field full"><label>تفاصيل المشكلة</label><textarea id="support-details" required
+                placeholder="اشرح المشكلة بالتفصيل"></textarea></div>
+          </div><button class="btn blue form-submit" type="submit">إرسال الطلب عبر واتساب</button>
+        </form>
+      </div>
+    </section>
+    <section class="contact-band" id="contact">
+      <div class="container contact-inner">
+        <div>
+          <h3>محتاج مساعدة؟ إحنا معاك</h3>
+          <div class="muted" style="font-size:12px">تواصل معنا مباشرة على أرقام المتجر</div>
+        </div>
+        <div class="phone-links"><a href="tel:01146168328">01146168328</a><a href="tel:01026363296">01026363296</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <div class="foot-brand">H-TECH Store</div>
+        <p>التكنولوجيا بثقة — أجهزة، إكسسوارات، قطع غيار وصيانة.</p>
+      </div>
+      <div><strong>روابط سريعة</strong>
+        <p><a href="#store">المتجر</a>　|　<a href="#services">الصيانة</a>　|　<a href="#after-sales">ما بعد البيع</a></p>
+        <p>© <span id="year"></span> H-TECH Store. جميع الحقوق محفوظة.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="admin-fab" id="admin-open" title="لوحة تحكم الإدارة" aria-label="لوحة تحكم الإدارة">⚙</button>
+  <div class="modal-bg" id="cart-modal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>سلة المشتريات</h3><button class="close" id="close-cart">إغلاق</button>
+      </div>
+      <div id="cart-items"></div>
+      <div class="total"><span>الإجمالي</span><strong id="cart-total">0 ج.م</strong></div>
+      <div class="field"><label>اسم العميل</label><input id="customer-name" placeholder="الاسم بالكامل"></div>
+      <div class="field" style="margin-top:12px"><label>رقم الموبايل</label><input id="customer-phone"
+          placeholder="01xxxxxxxxx"></div>
+      <div class="field" style="margin-top:12px"><label>العنوان بالتفصيل</label><textarea id="customer-address"
+          placeholder="المحافظة والمنطقة والشارع"></textarea></div><button class="btn blue form-submit"
+        id="checkout">تأكيد الطلب عبر واتساب</button>
+    </div>
+  </div>
+  <div class="modal-bg" id="admin-login">
+    <div class="modal" style="max-width:420px">
+      <div class="modal-head">
+        <h3>دخول لوحة التحكم</h3><button class="close" data-close="admin-login">إغلاق</button>
+      </div>
+      <p class="hint">أدخل كلمة مرور الإدارة للمتابعة.</p>
+      <form id="login-form">
+        <div class="field"><label>كلمة المرور</label><input id="admin-password" type="password" required
+            autocomplete="current-password"></div><button class="btn blue form-submit" type="submit">دخول</button>
+      </form>
+      <p class="hint">لأول استخدام، أنشئ كلمة مرور الإدارة الخاصة بك. لا تشاركها مع أي شخص.</p>
+    </div>
+  </div>
+  <div class="modal-bg" id="admin-panel">
+    <div class="modal admin-modal">
+      <div class="modal-head">
+        <div>
+          <h3 style="margin:0">لوحة تحكم H-TECH</h3><small class="muted">إدارة المتجر والمنتجات والطلبات</small>
+        </div>
+        <div style="display:flex;gap:7px"><button class="btn small outline" id="admin-logout">تسجيل خروج</button><button
+            class="close" data-close="admin-panel">إغلاق</button></div>
+      </div>
+      <div class="admin-layout">
+        <aside class="admin-sidebar"><button class="admin-tab active" data-tab="dashboard">نظرة عامة</button><button
+            class="admin-tab" data-tab="products">إدارة المنتجات</button><button class="admin-tab"
+            data-tab="orders">الطلبات والشكاوى</button><button class="admin-tab" data-tab="settings">الإعدادات
+            والأمان</button></aside>
+        <div class="admin-content" id="admin-content"></div>
+      </div>
+    </div>
+  </div>
+  <div class="modal-bg" id="product-editor">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="editor-title">إضافة منتج</h3><button class="close" data-close="product-editor">إغلاق</button>
+      </div>
+      <form id="product-form"><input type="hidden" id="edit-id">
+        <div class="admin-form-grid">
+          <div class="field"><label>اسم المنتج</label><input id="p-name" required></div>
+          <div class="field"><label>القسم</label><select id="p-category">
+              <option value="iphone">آيفون عادي</option>
+              <option value="iphone-pro">iPhone Pro</option>
+              <option value="iphone-pro-max">iPhone Pro Max</option>
+              <option value="android">أندرويد</option>
+              <option value="laptop">لابتوبات</option>
+              <option value="computer">كمبيوتر</option>
+              <option value="storage">هاردات وتخزين</option>
+              <option value="ram">رامات</option>
+              <option value="flash">فلاشات</option>
+              <option value="accessory">إكسسوارات</option>
+              <option value="parts">قطع غيار</option>
+            </select></div>
+          <div class="field"><label>السعر بالجنيه</label><input id="p-price" type="number" min="0" required></div>
+          <div class="field"><label>الخصم (%)</label><input id="p-discount" type="number" min="0" max="90" value="0">
+          </div>
+          <div class="field"><label>المساحة / السعة</label><input id="p-storage" placeholder="مثال: 128GB / 256GB">
+          </div>
+          <div class="field"><label>اللون</label><input id="p-colors" placeholder="مثال: أسود، أبيض، أزرق">
+            <div class="hint">اكتب الألوان أولاً، ثم ارفع صورة مستقلة لكل لون من الخانات التي ستظهر بالأسفل.</div>
+          </div>
+          <div class="field full"><label>صور كل لون</label>
+            <div id="color-image-fields" class="admin-form-grid" style="gap:10px"></div>
+            <div class="hint">الصورة المختارة لكل لون ستظهر تلقائياً عند ضغط العميل على دائرته. ارفع صورة واضحة لكل لون
+              (حتى 1.2 ميجابايت للصورة).</div>
+          </div>
+          <div class="field full"><label>المواصفات والتفاصيل</label><textarea id="p-specs"></textarea></div>
+          <div class="field full"><label>أسعار وتوافر كل لون ومساحة</label><textarea id="p-variants" rows="5"
+              placeholder="كل اختيار في سطر: اللون | المساحة | السعر قبل الخصم | نسبة الخصم | الحالة\nمثال: Black Titanium | 256GB | 52000 | 10 | متوفر\nمثال: Silver | 512GB | 57000 | 15 | غير متوفر"></textarea>
+            <div class="hint">اكتب لكل لون ومساحة: السعر قبل الخصم ثم نسبة الخصم. عند اختيار اللون يظهر السعر تلقائياً
+              (مع اختيار أول مساحة مسجلة له)، ويتغير عند اختيار مساحة أخرى. اترك الخصم 0 بدون خصم. الحالة: متوفر أو غير
+              متوفر أو حسب الطلب.</div>
+          </div>
+          <div class="field full"><label>رابط الصورة أونلاين (اختياري)</label><input id="p-image-url" type="url"
+              placeholder="https://example.com/image.jpg"></div>
+          <div class="field full"><label>أو اختر صورة من جهازك</label><input id="p-image-file" type="file"
+              accept="image/*">
+            <div class="hint">الصورة المحلية تحفظ في هذا المتصفح على هذا الجهاز. يفضّل استخدام صور مضغوطة لتجنب امتلاء
+              مساحة التخزين.</div><img id="image-preview" alt="معاينة الصورة"
+              style="display:none;max-width:130px;max-height:100px;object-fit:contain;border:1px solid var(--line);border-radius:9px">
+          </div>
+          <div class="field"><label>حالة المنتج</label><select id="p-stock">
+              <option value="متوفر">متوفر</option>
+              <option value="غير متوفر">غير متوفر</option>
+              <option value="حسب الطلب">حسب الطلب</option>
+            </select></div>
+          <div class="field"><label>مميز؟</label><select id="p-featured">
+              <option value="no">لا</option>
+              <option value="yes">نعم</option>
+            </select></div>
+        </div><button class="btn blue form-submit" type="submit">حفظ المنتج</button>
+      </form>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script>
+    "use strict";
+    const STORE_KEY = "htech_products_v1", CART_KEY = "htech_cart_v1", ORDERS_KEY = "htech_orders_v1", PASS_KEY = "htech_admin_pass_v1";
+    const WHATSAPP_NUMBERS = ["201146168328", "201026363296"];
+    const money = n => new Intl.NumberFormat("en-US").format(Number(n) || 0) + " ج.م";
+    const categoryNames = { iphone: "آيفون عادي", "iphone-pro": "iPhone Pro", "iphone-pro-max": "iPhone Pro Max", android: "أندرويد", laptop: "لابتوبات", computer: "كمبيوتر", storage: "هاردات وتخزين", ram: "رامات", flash: "فلاشات", accessory: "إكسسوارات", parts: "قطع غيار" };
+    const defaultProducts = [
+      { id: 1, name: "iPhone X", category: "iphone", price: 0, discount: 0, storage: "64GB / 256GB", colors: "Space Gray, Silver", specs: "اختر المساحة واللون المطلوبين — السعر حسب التوافر", stock: "حسب الطلب", image: "", featured: true },
+      { id: 2, name: "iPhone 11", category: "iphone", price: 0, discount: 0, storage: "64GB / 128GB / 256GB", colors: "Black, White, Green, Yellow, Purple, Red", specs: "اختر المساحة واللون المطلوبين — السعر حسب التوافر", stock: "حسب الطلب", image: "", featured: true },
+      { id: 3, name: "iPhone 12", category: "iphone", price: 0, discount: 0, storage: "64GB / 128GB / 256GB", colors: "Black, White, Blue, Green, Purple, Red", specs: "اختر المساحة واللون المطلوبين — السعر حسب التوافر", stock: "حسب الطلب", image: "", featured: false },
+      { id: 4, name: "iPhone 13", category: "iphone", price: 0, discount: 0, storage: "128GB / 256GB / 512GB", colors: "Midnight, Starlight, Blue, Pink, Green, Red", specs: "اختر المساحة واللون المطلوبين — السعر حسب التوافر", stock: "حسب الطلب", image: "", featured: true },
+      { id: 5, name: "iPhone 14", category: "iphone", price: 0, discount: 0, storage: "128GB / 256GB / 512GB", colors: "Midnight, Starlight, Blue, Purple, Yellow, Red", specs: "اختر المساحة واللون المطلوبين — السعر حسب التوافر", stock: "حسب الطلب", image: "", featured: false },
+      { id: 6, name: "iPhone 14 Pro", category: "iphone-pro", price: 0, discount: 0, storage: "128GB / 256GB / 512GB / 1TB", colors: "Space Black, Silver, Gold, Deep Purple", specs: "اختر اللون والمساحة لمعرفة السعر والتوافر", stock: "حسب الطلب", image: "", featured: true },
+      { id: 23, name: "iPhone 14 Pro Max", category: "iphone-pro-max", price: 0, discount: 0, storage: "128GB / 256GB / 512GB / 1TB", colors: "Space Black, Silver, Gold, Deep Purple", specs: "اختر اللون والمساحة لمعرفة السعر والتوافر", stock: "حسب الطلب", image: "", featured: true },
+      { id: 8, name: "iPhone 15 Pro", category: "iphone-pro", price: 0, discount: 0, storage: "128GB / 256GB / 512GB / 1TB", colors: "Black Titanium, White Titanium, Blue Titanium, Natural Titanium", specs: "اختر اللون والمساحة لمعرفة السعر والتوافر", stock: "حسب الطلب", image: "", featured: true },
+      { id: 24, name: "iPhone 15 Pro Max", category: "iphone-pro-max", price: 0, discount: 0, storage: "256GB / 512GB / 1TB", colors: "Black Titanium, White Titanium, Blue Titanium, Natural Titanium", specs: "اختر اللون والمساحة لمعرفة السعر والتوافر", stock: "حسب الطلب", image: "", featured: true },
+      { id: 10, name: "iPhone 16 Pro", category: "iphone-pro", price: 0, discount: 0, storage: "128GB / 256GB / 512GB / 1TB", colors: "Black Titanium, White Titanium, Natural Titanium, Desert Titanium", specs: "اختر اللون والمساحة لمعرفة السعر والتوافر", stock: "حسب الطلب", image: "", featured: true },
+      { id: 25, name: "iPhone 16 Pro Max", category: "iphone-pro-max", price: 0, discount: 0, storage: "256GB / 512GB / 1TB", colors: "Black Titanium, White Titanium, Natural Titanium, Desert Titanium", specs: "اختر اللون والمساحة لمعرفة السعر والتوافر", stock: "حسب الطلب", image: "", featured: true },
+      { id: 26, name: "iPhone 17 Pro", category: "iphone-pro", price: 0, discount: 0, storage: "256GB / 512GB / 1TB", colors: "Cosmic Orange, Deep Blue, Silver", specs: "اختر اللون والمساحة لمعرفة السعر والتوافر", stock: "حسب الطلب", image: "", featured: true },
+      { id: 27, name: "iPhone 17 Pro Max", category: "iphone-pro-max", price: 0, discount: 0, storage: "256GB / 512GB / 1TB / 2TB", colors: "Cosmic Orange, Deep Blue, Silver", specs: "اختر اللون والمساحة لمعرفة السعر والتوافر", stock: "حسب الطلب", image: "", featured: true },
+      { id: 28, name: "iPhone 18 Pro", category: "iphone-pro", price: 0, discount: 0, storage: "حسب الإصدار", colors: "تُحدد حسب الإصدار الفعلي", specs: "أدخل الألوان والمساحات المؤكدة من لوحة التحكم", stock: "حسب الطلب", image: "", featured: false },
+      { id: 29, name: "iPhone 18 Pro Max", category: "iphone-pro-max", price: 0, discount: 0, storage: "حسب الإصدار", colors: "تُحدد حسب الإصدار الفعلي", specs: "أدخل الألوان والمساحات المؤكدة من لوحة التحكم", stock: "حسب الطلب", image: "", featured: false },
+      { id: 13, name: "Samsung Galaxy Series", category: "android", price: 0, discount: 0, storage: "متعدد", colors: "متعدد", specs: "أضف الموديل والمساحة واللون والسعر من لوحة التحكم", stock: "حسب الطلب", image: "", featured: true },
+      { id: 14, name: "Xiaomi / Redmi", category: "android", price: 0, discount: 0, storage: "متعدد", colors: "متعدد", specs: "أضف الموديل والمساحة واللون والسعر من لوحة التحكم", stock: "حسب الطلب", image: "", featured: false },
+      { id: 15, name: "OPPO / Realme / Honor", category: "android", price: 0, discount: 0, storage: "متعدد", colors: "متعدد", specs: "أضف الموديل والمساحة واللون والسعر من لوحة التحكم", stock: "حسب الطلب", image: "", featured: false },
+      { id: 16, name: "Laptop — Dell / HP / Lenovo", category: "laptop", price: 0, discount: 0, storage: "SSD / HDD حسب الجهاز", colors: "متعدد", specs: "المعالج والرام والتخزين والحالة تُضاف من لوحة التحكم", stock: "حسب الطلب", image: "", featured: true },
+      { id: 17, name: "Desktop PC", category: "computer", price: 0, discount: 0, storage: "حسب التجميعة", colors: "متعدد", specs: "تجميعات وأجهزة كمبيوتر مكتبي حسب الطلب", stock: "حسب الطلب", image: "", featured: false },
+      { id: 18, name: "SSD / HDD", category: "storage", price: 0, discount: 0, storage: "128GB إلى 4TB وأكثر", colors: "—", specs: "SATA / NVMe / HDD — حدد النوع والسعة", stock: "حسب الطلب", image: "", featured: true },
+      { id: 19, name: "RAM Laptop / Desktop", category: "ram", price: 0, discount: 0, storage: "4GB / 8GB / 16GB / 32GB", colors: "—", specs: "DDR3 / DDR4 / DDR5 حسب التوافق", stock: "حسب الطلب", image: "", featured: true },
+      { id: 20, name: "USB Flash Memory", category: "flash", price: 0, discount: 0, storage: "16GB / 32GB / 64GB / 128GB / 256GB", colors: "متعدد", specs: "فلاشات USB 2.0 / 3.0 / Type-C", stock: "حسب الطلب", image: "", featured: false },
+      { id: 21, name: "Keyboard / Mouse", category: "accessory", price: 0, discount: 0, storage: "—", colors: "متعدد", specs: "إكسسوارات كمبيوتر سلكية ولاسلكية", stock: "حسب الطلب", image: "", featured: false },
+      { id: 22, name: "Laptop Spare Parts", category: "parts", price: 0, discount: 0, storage: "حسب الموديل", colors: "—", specs: "شاشات، بطاريات، كيبوردات، شواحن ومراوح", stock: "حسب الطلب", image: "", featured: false }
+    ];
+    function readStore(key, fallback) { try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback } catch (e) { return fallback } }
+    let products = readStore(STORE_KEY, defaultProducts), cart = readStore(CART_KEY, []), orders = readStore(ORDERS_KEY, []), activeCategory = "all", currentImage = "";
+    // ترحيل المنتجات القديمة المجمعة إلى بطاقات Pro وPro Max منفصلة دون فقد بياناتها
+    (function splitProFamilies() { const pairs = [["iPhone 14 Pro / Pro Max", "iPhone 14 Pro", "iPhone 14 Pro Max", 6, 23], ["iPhone 15 Pro / Pro Max", "iPhone 15 Pro", "iPhone 15 Pro Max", 8, 24], ["iPhone 16 Pro / Pro Max", "iPhone 16 Pro", "iPhone 16 Pro Max", 10, 25], ["iPhone 17 / 17 Pro / 17 Pro Max", "iPhone 17 Pro", "iPhone 17 Pro Max", 26, 27], ["iPhone 18 Pro / Pro Max", "iPhone 18 Pro", "iPhone 18 Pro Max", 28, 29]]; let changed = false; for (const [oldName, proName, maxName, proId, maxId] of pairs) { const old = products.find(x => x.name === oldName); if (!old) continue; products = products.filter(x => x !== old); const colors = old.colors || ""; const storage = old.storage || ""; products.push({ ...old, id: proId, name: proName, category: "iphone-pro", storage: oldName.includes("15 Pro") || oldName.includes("16 Pro") ? storage.replace("128GB / ", "") : storage, variants: old.variants || "" }, { ...old, id: maxId, name: maxName, category: "iphone-pro-max", storage: oldName.includes("15 Pro") || oldName.includes("16 Pro") ? storage.replace("128GB / ", "") : storage, variants: old.variants || "" }); changed = true; } if (changed) { localStorage.setItem(STORE_KEY, JSON.stringify(products)); } })();
+    function saveProducts() { try { localStorage.setItem(STORE_KEY, JSON.stringify(products)) } catch (e) { toast("مساحة تخزين المتصفح ممتلئة. استخدم صورة أصغر أو رابط صورة أونلاين.") } }
+    function saveCart() { localStorage.setItem(CART_KEY, JSON.stringify(cart)) }
+    function toast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2600) }
+    function effectivePrice(p) { return Math.max(0, Number(p.price || 0) * (1 - Number(p.discount || 0) / 100)) }
+    function productImage(p) { return p.image || "" }
+    function colorImage(p, color) { return (p.colorImages && p.colorImages[color]) || productImage(p) }
+    const variantSelections = {};
+    const colorHex = {
+      "Black": "#171717", "White": "#f8fafc", "Silver": "#cbd5e1", "Gold": "#d6b36a", "Space Black": "#252525", "Deep Purple": "#51415f", "Purple": "#8b72a8", "Blue": "#3b82c4", "Green": "#4f8062", "Yellow": "#e6c64a", "Red": "#c83b42", "Pink": "#e9a8bd", "Midnight": "#202638", "Starlight": "#eee7d8", "Teal": "#4faaa5", "Ultramarine": "#3459b5", "Black Titanium": "#30343a", "White Titanium": "#d9dadd", "Natural Titanium": "#9a9489", "Desert Titanium": "#b9a18a", "Cosmic Orange": "#d97735", "Deep Blue": "#263d69", "Space Gray": "#73777d",
+      "أسود": "#171717", "اسود": "#171717", "أبيض": "#f8fafc", "ابيض": "#f8fafc", "فضي": "#cbd5e1", "رمادي": "#73777d", "رمادي فضائي": "#73777d", "ذهبي": "#d6b36a", "بنفسجي": "#8b72a8", "بنفسجي داكن": "#51415f", "أزرق": "#3b82c4", "ازرق": "#3b82c4", "أزرق داكن": "#263d69", "ازرق داكن": "#263d69", "أخضر": "#4f8062", "اخضر": "#4f8062", "أخضر مزرق": "#4faaa5", "أصفر": "#e6c64a", "اصفر": "#e6c64a", "أحمر": "#c83b42", "احمر": "#c83b42", "وردي": "#e9a8bd", "زهري": "#e9a8bd", "منتصف الليل": "#202638", "ضوء النجوم": "#eee7d8", "أزرق عميق": "#3459b5", "برتقالي": "#d97735", "برتقالي كوني": "#d97735", "أسود تيتانيوم": "#30343a", "تيتانيوم أسود": "#30343a", "أبيض تيتانيوم": "#d9dadd", "تيتانيوم أبيض": "#d9dadd", "تيتانيوم طبيعي": "#9a9489", "تيتانيوم صحراوي": "#b9a18a"
+    };
+    function colorLabel(c) { return ({ "Black": "أسود", "White": "أبيض", "Silver": "فضي", "Gold": "ذهبي", "Space Black": "أسود فضائي", "Deep Purple": "بنفسجي داكن", "Purple": "بنفسجي", "Blue": "أزرق", "Green": "أخضر", "Yellow": "أصفر", "Red": "أحمر", "Pink": "وردي", "Midnight": "منتصف الليل", "Starlight": "ضوء النجوم", "Teal": "أخضر مزرق", "Ultramarine": "أزرق عميق", "Black Titanium": "تيتانيوم أسود", "White Titanium": "تيتانيوم أبيض", "Natural Titanium": "تيتانيوم طبيعي", "Desert Titanium": "تيتانيوم صحراوي", "Cosmic Orange": "برتقالي كوني", "Deep Blue": "أزرق داكن", "Space Gray": "رمادي فضائي" }[c] || c) }
+    function parseVariants(p) { return String(p.variants || "").split(/\n/).map(x => x.split("|").map(y => y.trim())).filter(a => a.length >= 4 && a[0] && a[1]).map(a => { const modern = a.length >= 5; const price = Math.max(0, Number(a[2]) || 0); const discount = Math.min(90, Math.max(0, Number(modern ? a[3] : 0) || 0)); return { color: a[0], storage: a[1], price, discount, finalPrice: Math.max(0, price * (1 - discount / 100)), stock: (modern ? a[4] : a[3]) || "حسب الطلب" } }) }
+    function renderProducts() {
+      const q = document.getElementById("search").value.trim().toLowerCase();
+      const list = products.filter(p => (activeCategory === "all" || p.category === activeCategory) && (`${p.name} ${p.specs || ""} ${p.storage || ""} ${p.colors || ""} ${categoryNames[p.category] || ""}`).toLowerCase().includes(q));
+      const grid = document.getElementById("product-grid");
+      if (!list.length) { grid.innerHTML = '<div class="empty">لا توجد منتجات مطابقة للبحث.</div>'; return }
+      grid.innerHTML = list.map(p => { const colors = String(p.colors || "").split(/[,،]/).map(x => x.trim()).filter(Boolean); const stores = String(p.storage || "").split(/\s*\/\s*/).map(x => x.trim()).filter(x => x && x !== "حسب الإصدار" && x !== "حسب الموديل"); const variants = parseVariants(p); const initialColor = colors[0] || variants[0]?.color || ""; const initialVariant = variants.find(x => x.color === initialColor); const sel = variantSelections[p.id] || { color: initialColor, storage: initialVariant?.storage || stores[0] || "" }; const v = variants.find(x => x.color === sel.color && x.storage === sel.storage) || variants.find(x => x.color === sel.color); const isPhone = ["iphone", "iphone-pro", "iphone-pro-max"].includes(p.category); const price = v ? money(v.finalPrice) : Number(p.price) > 0 ? money(effectivePrice(p)) : "السعر غير محدد"; const stock = v ? v.stock : "حدد الاختيار لمعرفة التوافر"; const activeImage = colorImage(p, sel.color); return `<article class="product"><div class="product-img">${p.discount > 0 ? `<span class="discount-badge">خصم ${p.discount}%</span>` : ""}${activeImage ? `<img src="${activeImage}" alt="${escapeHTML(p.name)}" loading="lazy" onerror="this.style.display='none'">` : `<div class="placeholder-img">▣</div>`}</div><div class="product-info"><div class="category">${categoryNames[p.category] || "منتج"}</div><h3>${escapeHTML(p.name)}</h3><div class="specs">${escapeHTML(p.specs || "")}</div>${isPhone ? `<div class="swatch-title">اختار اللون</div><div class="swatches">${colors.map(c => `<button class="swatch ${sel.color === c ? 'selected' : ''}" data-color="${escapeHTML(c)}" data-product="${p.id}" title="${escapeHTML(colorLabel(c))}" aria-label="${escapeHTML(colorLabel(c))}" style="--swatch:${colorHex[c] || '#9ca3af'}"></button>`).join("")}</div><div class="swatch-caption">${escapeHTML(colorLabel(sel.color))}</div><div class="swatch-title">اختار المساحة</div><div class="storage-options">${stores.map(st => `<button class="storage-chip ${sel.storage === st ? 'selected' : ''}" data-storage="${escapeHTML(st)}" data-product="${p.id}">${escapeHTML(st)}</button>`).join("")}</div><div class="variant-status ${v && v.stock === 'متوفر' ? 'available' : v && v.stock === 'غير متوفر' ? 'unavailable' : ''}">${escapeHTML(stock)}</div><div class="variant-price">${v && v.price > 0 ? `${v.discount > 0 ? `<span class="old-price">${money(v.price)}</span>` : ""}<strong>${price}</strong>${v.discount > 0 ? ` <small class="discount-badge" style="position:static;display:inline-block">خصم ${v.discount}%</small>` : ""}` : "السعر يظهر بعد تسجيل الاختيار في الإدارة"}</div>` : `<div class="variant-line">${p.storage ? `السعة: ${escapeHTML(p.storage)}` : ""} ${p.colors ? `<br>الألوان: ${escapeHTML(p.colors)}` : ""}</div><div class="product-bottom"><div>${Number(p.price) > 0 ? `<div class="price">${money(effectivePrice(p))}</div>` : `<div class="price" style="font-size:12px">اسأل عن السعر</div>`}<small class="muted">${escapeHTML(p.stock || "متوفر")}</small></div><button class="add" data-add="${p.id}">+</button></div>`}${isPhone ? `<button class="add variant-add" data-add-variant="${p.id}" ${!v || !v.price || v.stock === 'غير متوفر' ? 'disabled' : ''}>${v && v.stock === 'غير متوفر' ? 'غير متوفر' : 'أضف للسلة'}</button>` : ""}</div></article>` }).join("");
+    }
+    function escapeHTML(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])) }
+    document.getElementById("filters").addEventListener("click", e => { const b = e.target.closest("[data-category]"); if (!b) return; activeCategory = b.dataset.category; document.querySelectorAll(".filter").forEach(x => x.classList.toggle("active", x === b)); renderProducts() });
+    document.getElementById("search").addEventListener("input", renderProducts);
+    document.getElementById("product-grid").addEventListener("click", e => { const sw = e.target.closest("[data-color]"); const st = e.target.closest("[data-storage]"); if (sw || st) { const el = sw || st, id = Number(el.dataset.product), p = products.find(x => x.id === id); if (!p) return; const old = variantSelections[id] || { color: String(p.colors || "").split(/[,،]/)[0]?.trim() || "", storage: String(p.storage || "").split(/\s*\/\s*/)[0]?.trim() || "" }; if (sw) { const nextColor = sw.dataset.color; const matching = parseVariants(p).find(x => x.color === nextColor); variantSelections[id] = { ...old, color: nextColor, storage: matching?.storage || old.storage } } else { variantSelections[id] = { ...old, storage: st.dataset.storage } } renderProducts(); return } const vb = e.target.closest("[data-add-variant]"); if (vb) { const id = Number(vb.dataset.addVariant), p = products.find(x => x.id === id), sel = variantSelections[id], v = p && parseVariants(p).find(x => x.color === sel?.color && x.storage === sel?.storage); if (!v || !v.price) { toast("السعر غير مسجل لهذا الاختيار بعد"); return } if (v.stock === "غير متوفر") { toast("هذا الاختيار غير متوفر حالياً"); return } const key = `${id}|${v.color}|${v.storage}`, found = cart.find(x => x.key === key); if (found) found.qty++; else cart.push({ id, qty: 1, key, color: v.color, storage: v.storage, price: v.finalPrice, oldPrice: v.price, discount: v.discount, stock: v.stock }); saveCart(); updateCart(); toast("تمت إضافة الاختيار للسلة"); return } const b = e.target.closest("[data-add]"); if (!b) return; const id = Number(b.dataset.add), p = products.find(x => x.id === id); if (!p) return; if (p.stock === "غير متوفر") { toast("هذا المنتج غير متوفر حالياً"); return } const found = cart.find(x => x.id === id); if (found) found.qty++; else cart.push({ id, qty: 1, price: effectivePrice(p) }); saveCart(); updateCart(); toast("تمت إضافة المنتج إلى السلة") });
+    function updateCart() { document.getElementById("cart-count").textContent = cart.reduce((s, x) => s + x.qty, 0); const host = document.getElementById("cart-items"); if (!cart.length) host.innerHTML = '<div class="empty-cart">السلة فارغة حالياً.</div>'; else host.innerHTML = cart.map(x => { const p = products.find(z => z.id === x.id); if (!p) return ""; const unit = Number(x.price ?? effectivePrice(p)); return `<div class="cart-row"><div><strong>${escapeHTML(p.name)}</strong><small>${x.color ? escapeHTML(colorLabel(x.color)) + " | " : ""}${x.storage ? escapeHTML(x.storage) + " | " : ""}${x.qty} × ${money(unit)}</small></div><div><b class="price">${money(unit * x.qty)}</b><button class="remove" data-remove="${p.id}" data-key="${escapeHTML(x.key || "")}">حذف</button></div></div>` }).join(""); const total = cart.reduce((s, x) => { const p = products.find(z => z.id === x.id); return s + (p ? Number(x.price ?? effectivePrice(p)) * x.qty : 0) }, 0); document.getElementById("cart-total").textContent = money(total) }
+    const modal = document.getElementById("cart-modal"); document.getElementById("open-cart").onclick = () => modal.classList.add("open"); document.getElementById("close-cart").onclick = () => modal.classList.remove("open"); modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open") }); document.getElementById("cart-items").addEventListener("click", e => { const b = e.target.closest("[data-remove]"); if (!b) return; cart = cart.filter(x => b.dataset.key ? x.key !== b.dataset.key : x.id !== Number(b.dataset.remove)); saveCart(); updateCart() });
+    function sendWhatsApp(message, index = 0) { const number = WHATSAPP_NUMBERS[index] || WHATSAPP_NUMBERS[0]; window.open("https://wa.me/" + number + "?text=" + encodeURIComponent(message), "_blank", "noopener") }
+    document.getElementById("checkout").addEventListener("click", () => { if (!cart.length) { toast("السلة فارغة"); return } const name = document.getElementById("customer-name").value.trim(), phone = document.getElementById("customer-phone").value.trim(), address = document.getElementById("customer-address").value.trim(); if (!name || !phone || !address) { toast("من فضلك أكمل الاسم ورقم الهاتف والعنوان"); return } const lines = cart.map(x => { const p = products.find(z => z.id === x.id); return p ? `- ${p.name}${x.color ? " | اللون: " + colorLabel(x.color) : ""}${x.storage ? " | المساحة: " + x.storage : ""} | الكمية: ${x.qty} | ${money(Number(x.price ?? effectivePrice(p)) * x.qty)}` : "" }).filter(Boolean); const total = cart.reduce((s, x) => { const p = products.find(z => z.id === x.id); return s + (p ? Number(x.price ?? effectivePrice(p)) * x.qty : 0) }, 0); const order = { id: Date.now(), type: "طلب شراء", name, phone, address, items: lines, total, status: "جديد", date: new Date().toLocaleString("ar-EG") }; orders.unshift(order); localStorage.setItem(ORDERS_KEY, JSON.stringify(orders)); sendWhatsApp(`طلب جديد من H-TECH Store\nالاسم: ${name}\nالهاتف: ${phone}\nالعنوان: ${address}\n\nالمنتجات:\n${lines.join("\n")}\n\nالإجمالي: ${money(total)}\nيرجى تأكيد التوافر والسعر النهائي.`); cart = []; saveCart(); updateCart(); modal.classList.remove("open"); toast("تم تجهيز طلبك وإرساله إلى واتساب") });
+    document.getElementById("support-form").addEventListener("submit", e => { e.preventDefault(); const name = document.getElementById("support-name").value.trim(), phone = document.getElementById("support-phone").value.trim(), type = document.getElementById("support-type").value, orderNo = document.getElementById("support-order").value.trim(), details = document.getElementById("support-details").value.trim(); const item = { id: Date.now(), type: "خدمة ما بعد البيع", name, phone, details: type + " — " + details, orderNo, status: "جديد", date: new Date().toLocaleString("ar-EG") }; orders.unshift(item); localStorage.setItem(ORDERS_KEY, JSON.stringify(orders)); sendWhatsApp(`طلب خدمة ما بعد البيع - H-TECH Store\nالاسم: ${name}\nرقم الهاتف: ${phone}\nنوع الطلب: ${type}\nرقم الطلب/الفاتورة: ${orderNo || "غير مذكور"}\nالتفاصيل: ${details}`, 1); e.target.reset(); toast("تم تجهيز طلب المتابعة") });
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    /* لوحة التحكم — إعداد كلمة المرور لأول مرة محلياً في هذا المتصفح */
+    const loginModal = document.getElementById("admin-login"), adminPanel = document.getElementById("admin-panel");
+    function openAdminLogin() {
+      if (!localStorage.getItem(PASS_KEY)) {
+        const first = prompt("أول تشغيل: أنشئ كلمة مرور خاصة بك للوحة الإدارة (8 أحرف على الأقل). لا توجد كلمة مرور افتراضية:");
+        if (first === null) return;
+        if (first.length < 8) { toast("كلمة المرور يجب ألا تقل عن 8 أحرف"); return; }
+        const confirmPass = prompt("أعد كتابة كلمة المرور للتأكيد:");
+        if (first !== confirmPass) { toast("كلمتا المرور غير متطابقتين"); return; }
+        localStorage.setItem(PASS_KEY, first);
+        toast("تم إنشاء كلمة مرور الإدارة على هذا المتصفح");
+      }
+      loginModal.classList.add("open");
+    }
+    // اختصار فتح لوحة الإدارة: Ctrl + Shift + E
+    document.addEventListener("keydown", e => {
+      const isAdminShortcut = e.ctrlKey && e.shiftKey && (e.code === "KeyE" || String(e.key).toLowerCase() === "e");
+      if (!isAdminShortcut) return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (!loginModal.classList.contains("open") && !adminPanel.classList.contains("open")) openAdminLogin();
+    }, true);
+    document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => document.getElementById(b.dataset.close).classList.remove("open")));
+    document.getElementById("login-form").addEventListener("submit", e => { e.preventDefault(); if (document.getElementById("admin-password").value === localStorage.getItem(PASS_KEY)) { loginModal.classList.remove("open"); adminPanel.classList.add("open"); document.getElementById("admin-password").value = ""; renderAdmin("dashboard") } else toast("كلمة المرور غير صحيحة") });
+    document.getElementById("admin-logout").onclick = () => adminPanel.classList.remove("open");
+    adminPanel.addEventListener("click", e => { if (e.target === adminPanel) adminPanel.classList.remove("open") });
+    document.querySelector(".admin-sidebar").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (!b) return; document.querySelectorAll(".admin-tab").forEach(x => x.classList.toggle("active", x === b)); renderAdmin(b.dataset.tab) });
+    function renderAdmin(tab) {
+      const host = document.getElementById("admin-content"); if (tab === "dashboard") { host.innerHTML = `<div class="stat-grid"><div class="stat"><strong>${products.length}</strong><span>عدد المنتجات</span></div><div class="stat"><strong>${orders.length}</strong><span>الطلبات والشكاوى</span></div><div class="stat"><strong>${orders.filter(o => o.status === "جديد").length}</strong><span>طلبات جديدة</span></div></div><div class="form-card"><h3 style="margin-top:0">مرحباً بك في إدارة H-TECH Store</h3><p class="hint">من هنا تقدر تدير كتالوج المنتجات والأسعار والخصومات والصور، وتراجع الطلبات والشكاوى. التغييرات محفوظة محلياً في المتصفح الحالي.</p><button class="btn blue" onclick="switchAdminTab('products')">إدارة المنتجات</button></div>` }
+      if (tab === "products") { host.innerHTML = `<div class="admin-toolbar"><strong>قائمة المنتجات (${products.length})</strong><button class="btn blue small" id="new-product">+ إضافة منتج</button></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>المنتج</th><th>القسم</th><th>السعر الأساسي</th><th>الخصم العام</th><th>التوافر</th><th>إجراءات</th></tr></thead><tbody>${products.map(p => `<tr><td>${escapeHTML(p.name)}</td><td>${categoryNames[p.category] || p.category}</td><td>${Number(p.price) > 0 ? money(p.price) : "غير محدد"}</td><td>${p.discount || 0}%</td><td>${escapeHTML(p.stock || "متوفر")}</td><td><div class="admin-actions"><button style="background:#ccfbf1;color:#1d4ed8" data-edit="${p.id}">تعديل</button><button style="background:#fee2e2;color:#991b1b" data-delete="${p.id}">حذف</button></div></td></tr>`).join("")}</tbody></table></div><p class="hint">يمكن إضافة منتج مستقل لكل مساحة أو لون إذا كنت تريد عرض كل اختيار كسطر منفصل.</p>`; document.getElementById("new-product").onclick = () => openProductEditor() }
+      if (tab === "orders") { host.innerHTML = `<div class="admin-toolbar"><strong>الطلبات والشكاوى (${orders.length})</strong><button class="btn small outline" id="clear-orders">مسح السجل المحلي</button></div>${orders.length ? `<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>التاريخ</th><th>النوع</th><th>العميل</th><th>التواصل</th><th>التفاصيل</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody>${orders.map(o => `<tr><td>${escapeHTML(o.date || "")}</td><td>${escapeHTML(o.type || "")}</td><td>${escapeHTML(o.name || "")}</td><td>${escapeHTML(o.phone || "")}</td><td>${escapeHTML((o.items || []).join("، ") || o.details || "")}</td><td><select data-status="${o.id}"><option ${o.status === "جديد" ? "selected" : ""}>جديد</option><option ${o.status === "قيد المتابعة" ? "selected" : ""}>قيد المتابعة</option><option ${o.status === "تم الحل" ? "selected" : ""}>تم الحل</option><option ${o.status === "مكتمل" ? "selected" : ""}>مكتمل</option></select></td><td><button class="btn small danger" data-order-delete="${o.id}">حذف</button></td></tr>`).join("")}</tbody></table></div>` : '<div class="empty">لا توجد طلبات محفوظة حتى الآن.</div>'}<p class="hint">ملاحظة: الطلبات التي تصل عبر واتساب لا تُزامن تلقائياً مع لوحة التحكم؛ السجل هنا للطلبات التي تم إنشاؤها من هذا المتصفح.</p>`; const clear = document.getElementById("clear-orders"); if (clear) clear.onclick = () => { if (confirm("هل تريد حذف كل الطلبات والشكاوى المحفوظة محلياً؟")) { orders = []; localStorage.setItem(ORDERS_KEY, "[]"); renderAdmin("orders") } } }
+      if (tab === "settings") { host.innerHTML = `<div class="form-card"><h3 style="margin-top:0">تغيير كلمة مرور لوحة التحكم</h3><form id="password-form"><div class="admin-form-grid"><div class="field"><label>كلمة المرور الحالية</label><input id="old-pass" type="password" required></div><div class="field"><label>كلمة المرور الجديدة</label><input id="new-pass" type="password" minlength="8" required></div><div class="field full"><label>تأكيد كلمة المرور الجديدة</label><input id="confirm-pass" type="password" minlength="8" required></div></div><button class="btn blue form-submit" type="submit">حفظ كلمة المرور الجديدة</button></form><hr style="border:0;border-top:1px solid var(--line);margin:22px 0"><h3>بيانات المتجر</h3><p class="hint">H-TECH Store<br>01146168328<br>01026363296</p><p class="hint">يمكنك تصدير نسخة احتياطية من المنتجات أو استيراد نسخة محفوظة.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn small outline" id="export-data">تصدير المنتجات JSON</button><label class="btn small outline" for="import-data">استيراد منتجات JSON</label><input id="import-data" type="file" accept="application/json" hidden></div><p class="hint" style="margin-top:15px;color:#b45309">تنبيه أمني مهم: هذه نسخة واجهة أمامية؛ كلمة المرور والبيانات محلية في هذا المتصفح فقط. لا تعتبر تسجيل الدخول حماية آمنة لمتجر منشور أو لبيانات مشتركة. لا تستخدمها لحماية بيانات أو مدفوعات حقيقية قبل ربط Backend وقاعدة بيانات ونظام مصادقة آمن.</p></div>`; document.getElementById("password-form").onsubmit = e => { e.preventDefault(); const old = document.getElementById("old-pass").value, n = document.getElementById("new-pass").value, c = document.getElementById("confirm-pass").value; if (old !== localStorage.getItem(PASS_KEY)) { toast("كلمة المرور الحالية غير صحيحة"); return } if (n.length < 8) { toast("كلمة المرور يجب ألا تقل عن 8 أحرف"); return } if (n !== c) { toast("تأكيد كلمة المرور غير مطابق"); return } localStorage.setItem(PASS_KEY, n); e.target.reset(); toast("تم تغيير كلمة المرور") }; document.getElementById("export-data").onclick = () => downloadJSON(products, "htech-products-backup.json"); document.getElementById("import-data").onchange = async e => { const f = e.target.files[0]; if (!f) return; try { const data = JSON.parse(await f.text()); if (!Array.isArray(data)) throw Error(); products = data; saveProducts(); renderProducts(); renderAdmin("products"); toast("تم استيراد المنتجات") } catch (err) { toast("ملف JSON غير صالح") } } }
+      host.querySelectorAll("[data-edit]").forEach(b => b.onclick = () => openProductEditor(Number(b.dataset.edit))); host.querySelectorAll("[data-delete]").forEach(b => b.onclick = () => { const id = Number(b.dataset.delete); if (confirm("تأكيد حذف المنتج؟")) { products = products.filter(p => p.id !== id); saveProducts(); renderProducts(); renderAdmin("products") } }); host.querySelectorAll("[data-status]").forEach(s => s.onchange = () => { const o = orders.find(x => x.id === Number(s.dataset.status)); if (o) { o.status = s.value; localStorage.setItem(ORDERS_KEY, JSON.stringify(orders)); toast("تم تحديث حالة الطلب") } }); host.querySelectorAll("[data-order-delete]").forEach(b => b.onclick = () => { orders = orders.filter(o => o.id !== Number(b.dataset.orderDelete)); localStorage.setItem(ORDERS_KEY, JSON.stringify(orders)); renderAdmin("orders") })
+    }
+    function switchAdminTab(tab) { document.querySelectorAll(".admin-tab").forEach(x => x.classList.toggle("active", x.dataset.tab === tab)); renderAdmin(tab) }
+    let editingImage = "";
+    let editingColorImages = {};
+    function renderColorImageFields() {
+      const host = document.getElementById("color-image-fields"); if (!host) return;
+      const colors = String(document.getElementById("p-colors").value || "").split(/[,،]/).map(x => x.trim()).filter(Boolean);
+      host.innerHTML = colors.map((c, i) => { const src = editingColorImages[c] || ""; return `<div class="field" style="border:1px solid var(--line);border-radius:10px;padding:10px"><label>${escapeHTML(c)}</label><input type="file" accept="image/*" data-color-image="${escapeHTML(c)}"><div class="hint">${src ? "تم اختيار صورة لهذا اللون" : "لم يتم اختيار صورة بعد"}</div>${src ? `<img src="${src}" alt="${escapeHTML(c)}" style="max-width:130px;max-height:110px;object-fit:contain;border-radius:8px;margin-top:6px">` : ""}<button type="button" class="btn small outline" data-clear-color-image="${escapeHTML(c)}" style="margin-top:7px" ${src ? "" : "disabled"}>إزالة الصورة</button></div>` }).join("") || '<div class="hint">أضف أسماء الألوان في الخانة السابقة لرفع صورها.</div>';
+      host.querySelectorAll("[data-color-image]").forEach(input => input.addEventListener("change", e => { const file = e.target.files && e.target.files[0]; if (!file) return; if (!file.type.startsWith("image/")) { toast("اختر ملف صورة صحيح"); return } if (file.size > 1200000) { toast("اختر صورة أقل من 1.2 ميجابايت"); e.target.value = ""; return } const reader = new FileReader(); reader.onload = () => { editingColorImages[input.dataset.colorImage] = reader.result; renderColorImageFields() }; reader.readAsDataURL(file) }));
+      host.querySelectorAll("[data-clear-color-image]").forEach(btn => btn.addEventListener("click", () => { delete editingColorImages[btn.dataset.clearColorImage]; renderColorImageFields() }));
+    }
+    document.getElementById("p-colors").addEventListener("input", renderColorImageFields);
+    function openProductEditor(id) { const p = id ? products.find(x => x.id === id) : null; document.getElementById("product-form").reset(); document.getElementById("edit-id").value = p ? p.id : ""; document.getElementById("editor-title").textContent = p ? "تعديل منتج" : "إضافة منتج"; document.getElementById("p-name").value = p?.name || ""; document.getElementById("p-category").value = p?.category || "iphone"; document.getElementById("p-price").value = p?.price || 0; document.getElementById("p-discount").value = p?.discount || 0; document.getElementById("p-storage").value = p?.storage || ""; document.getElementById("p-colors").value = p?.colors || ""; editingColorImages = { ...(p?.colorImages || {}) }; document.getElementById("p-specs").value = p?.specs || ""; document.getElementById("p-variants").value = p?.variants || ""; document.getElementById("p-image-url").value = p?.image && !p.image.startsWith("data:") ? p.image : ""; document.getElementById("p-stock").value = p?.stock || "متوفر"; document.getElementById("p-featured").value = p?.featured ? "yes" : "no"; editingImage = p?.image || ""; const preview = document.getElementById("image-preview"); preview.src = editingImage || ""; preview.style.display = editingImage ? "block" : "none"; renderColorImageFields(); document.getElementById("product-editor").classList.add("open") }
+    document.getElementById("p-image-file").addEventListener("change", e => { const file = e.target.files[0]; if (!file) return; if (file.size > 1200000) { toast("اختر صورة أقل من 1.2 ميجابايت أو استخدم رابط أونلاين"); e.target.value = ""; return } const reader = new FileReader(); reader.onload = () => { editingImage = reader.result; const img = document.getElementById("image-preview"); img.src = editingImage; img.style.display = "block" }; reader.readAsDataURL(file) });
+    document.getElementById("product-form").addEventListener("submit", e => { e.preventDefault(); const id = document.getElementById("edit-id").value; const imageUrl = document.getElementById("p-image-url").value.trim(); const item = { id: id ? Number(id) : Date.now(), name: document.getElementById("p-name").value.trim(), category: document.getElementById("p-category").value, price: Number(document.getElementById("p-price").value), discount: Number(document.getElementById("p-discount").value), storage: document.getElementById("p-storage").value.trim(), colors: document.getElementById("p-colors").value.trim(), colorImages: { ...editingColorImages }, specs: document.getElementById("p-specs").value.trim(), variants: document.getElementById("p-variants").value.trim(), stock: document.getElementById("p-stock").value, featured: document.getElementById("p-featured").value === "yes", image: imageUrl || editingImage }; if (item.discount < 0 || item.discount > 90) { toast("الخصم يجب أن يكون بين 0 و90%"); return } if (id) { const i = products.findIndex(p => p.id === Number(id)); if (i >= 0) products[i] = item } else products.unshift(item); saveProducts(); renderProducts(); document.getElementById("product-editor").classList.remove("open"); if (adminPanel.classList.contains("open")) renderAdmin("products"); toast("تم حفظ المنتج") });
+    function downloadJSON(data, name) { const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }), url = URL.createObjectURL(blob), a = document.createElement("a"); a.href = url; a.download = name; a.click(); URL.revokeObjectURL(url) }
+    renderProducts(); updateCart();
+  </script>
+</body>
+
+</html>
